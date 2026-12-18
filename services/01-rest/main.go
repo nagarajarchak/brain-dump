@@ -17,17 +17,17 @@ type User struct {
 
 func getUser(w http.ResponseWriter, r *http.Request) {
 	logger.Info("Received request: /user")
-	
-	user := User{Name: "sample-name",}
+
+	user := User{Name: "sample-name"}
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(user)
-	
+
 	logger.Info("Returning response: /user")
 }
 
 func main() {
 	http.Handle("/user", http.HandlerFunc(getUser))
-	
+
 	if err := http.ListenAndServe("localhost:8080", nil); err != nil {
 		logger.Error("Error spinning up server: %v", err)
 		os.Exit(1)
